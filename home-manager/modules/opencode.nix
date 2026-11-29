@@ -25,31 +25,6 @@
         "@slkiser/opencode-quota"
       ];
       provider = { 
-        dahl = {
-          npm = "@ai-sdk/openai-compatible";
-          name = "Dahl";
-          options = {
-            baseURL = "https://inference.dahl.global/v1";
-            apiKey = "{file:${osConfig.age.secrets."dahl-api-key".path}}";
-          };
-          models = {
-            "MiniMaxAI/MiniMax-M2.7" = { 
-              name = "MiniMax M2.7";
-              limit.context = 180000;
-              limit.output = 8192; # IDK the actual limit
-            };
-            "deepseek-ai/DeepSeek-V4-Flash-0731" = {
-              name = "DeepSeek V4 Flash 0731";
-              limit.context = 400000;
-              limit.output = 8192; # IDK the actual limit
-            };
-            "zai-org/GLM-5.3-Flash" = {
-              name = "GLM 5.3 Flash";
-              limit.context = 400000;
-              limit.output = 8192; # IDK the actual limit
-            };
-          };
-        };
         nvidia = {
           npm = "@ai-sdk/openai-compatible";
           name = "Nvidia NIM";
@@ -97,16 +72,6 @@
           headers = {
             "x-api-key" = "{file:${osConfig.age.secrets."exa-api-key".path}}";
           };
-        };
-        playwright-port-9222 = {
-          enabled = false;
-          type = "local";
-          command = [ "${pkgs-unstable.playwright-mcp}/bin/playwright-mcp" "--cdp-endpoint" "http://127.0.0.1:9222" ];
-        };
-        slint-app = {
-          enabled = false;
-          type = "remote";
-          url = "http://127.0.0.1:9223/mcp";
         };
       };
       lsp = {
