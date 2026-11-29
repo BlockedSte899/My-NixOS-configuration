@@ -16,14 +16,14 @@
       }
     ];
     capsule_radius = 8;
-    capsule_thickness = 0.99999998137354851;
+    capsule_thickness = 1.0;
     center = [ "group:g1" ];
     color = "secondary";
     dead_zone.actions = {
       left = "exec niri msg action toogle-overview; umbriel msg overview-toggle";
       middle = "none";
     };
-    end = [ "tray" "widget_2" "notifications" "clock" "session" ];
+    end = [ "tray" "widget_2" "notifications" "todo" "clock" "session" ];
     font_family = "Monocraft";
     font_weight = 600;
     icon_color = "primary";
@@ -37,7 +37,17 @@
     widget_spacing = 15;
   };
   battery.warning_threshold = 20;
-  calendar.enabled = true;
+  calendar = {
+    account.nixos = {
+      credential_source = "file";
+      name = "CalDAV";
+      password_file = "/run/agenix/caldav";
+      provider = "custom";
+      type = "caldav";
+      username = "nikitaparshutkin26@gmail.com";
+    };
+    enabled = true;
+  };
   control_center = {
     calendar.show_events_card = true;
     shortcuts = [
@@ -201,20 +211,13 @@
       mini_open_near_click = true;
       mini_placement = "attached";
     };
-    "avivbintangaringga/nix-monitor" = {
-      branch = "nixos-26.05";
-      clean_command = "nix-collect-garbage -d";
-      update_command = "";
-    };
     "blockedste899/nix-config-generator" = {
-      exclude_paths = [
-        "calendar.account"
-        "plugin_settings.\"local/nix-config-generator\".target_path"
-      ];
-      target_path = "/home/nikita/nixos-config/home-manager/modules/noctalia/generated.nix";
+      exclude_paths = [ ];
+      path_prefix_from = "/home/nikita";
+      rewrite_paths = true;
+      target_path = "~/nixos-config/home-manager/modules/noctalia/generated.nix";
     };
-    "local/nix-config-generator".target_path = "/home/nikita/nixos-config/home-manager/modules/noctalia/generated.nix";
-    "noctalia/mpvpaper".video_directory = "~/nixos/Wallpapers";
+    "noctalia/timer".alarm_duration = 15;
     "radimous/prismlauncher-instances".prism_path = "~/.local/share/PrismLauncher";
   };
   plugins = {
@@ -224,9 +227,8 @@
       "noctalia/bitwarden"
       "noctalia/timer"
       "nightwatch75/file-search"
-      "alexander/screen-toolkit"
-      "local/nix-config-generator"
       "blockedste899/nix-config-generator"
+      "nightwatch75/todo"
     ];
     source = [
       {
@@ -293,14 +295,27 @@
     wallpaper_scheme = "m3-content";
   };
   wallpaper = {
-    default.path = "/home/nikita/nixos-config/Wallpapers/kanagawa-paper/brown_city_planet.png";
+    default.path = "~/nixos-config/Wallpapers/kanagawa-paper/brown_city_planet.png";
     directory = "~/nixos-config/Wallpapers";
-    last.path = "/home/nikita/nixos-config/Wallpapers/kanagawa-paper/brown_city_planet.png";
+    last.path = "~/nixos-config/Wallpapers/kanagawa-paper/brown_city_planet.png";
     monitors = {
-      DP-1.path = "/home/nikita/nixos-config/Wallpapers/kanagawa-paper/brown_city_planet.png";
-      eDP-1.path = "/home/nikita/nixos-config/Wallpapers/kanagawa-paper/brown_city_planet.png";
+      DP-1.path = "~/nixos-config/Wallpapers/kanagawa-paper/brown_city_planet.png";
+      eDP-1.path = "~/nixos-config/Wallpapers/kanagawa-paper/brown_city_planet.png";
     };
-    transition = [ "disc" "fade" "honeycomb" "stripes" "wipe" "zoom" ];
+    transition = [
+      "crt"
+      "diamond"
+      "disc"
+      "fade"
+      "golden"
+      "honeycomb"
+      "melt"
+      "pixel"
+      "stripes"
+      "vortex"
+      "wipe"
+      "zoom"
+    ];
     transition_on_startup = true;
   };
   widget = {
@@ -342,6 +357,10 @@
       visualization = "none";
     };
     sysmon.stat = "ram_pct";
+    todo = {
+      show_label = false;
+      type = "nightwatch75/todo:todo";
+    };
     widget = {
       scale = 1.1500000000000001;
       type = "aabidk20/yt-music:widget";

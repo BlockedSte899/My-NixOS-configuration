@@ -30,6 +30,16 @@
       owner = "nikita";
       mode = "0400";
     };
+    caldav-password = {
+      file = "${vars.configPath}/secrets/caldav-password.age";
+      owner = "nikita";
+      mode = "0400";
+    };
+    caldav-username = {
+      file = "${vars.configPath}/secrets/caldav-username.age";
+      owner = "nikita";
+      mode = "0400";
+    };
   };
 
   # Github authentication token

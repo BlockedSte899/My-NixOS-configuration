@@ -1,8 +1,8 @@
-{ inputs, lib, vars, ... }:
+{ inputs, lib, vars, osConfig, ... }:
 
 let
   generated = import ./generated.nix;
-  manual = import ./manual.nix { inherit lib vars; };
+  manual = import ./manual.nix { inherit lib vars osConfig; };
 in
 {
   imports = [ inputs.noctalia.homeModules.default ];

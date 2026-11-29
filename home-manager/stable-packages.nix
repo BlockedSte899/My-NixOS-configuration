@@ -35,6 +35,7 @@
     ayugram-desktop
     # qdirstat
     gparted
+    gnome-boxes
     mindustry
   ];
 }

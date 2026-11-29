@@ -4,10 +4,12 @@ let
   users = [ system nikita ];
 in
 {
-  "github-token.age".publicKeys = [ system nikita ];
-  "gemini-api-key.age".publicKeys = [ system nikita ];
-  "curseforge-api-key.age".publicKeys = [ system nikita ];
-  "dahl-api-key.age".publicKeys = [ system nikita ];
-  "exa-api-key.age".publicKeys = [ system nikita ];
-  "nvidia-api-key.age".publicKeys = [ system nikita ];
+  "github-token.age".publicKeys = users;
+  "gemini-api-key.age".publicKeys = users;
+  "curseforge-api-key.age".publicKeys = users;
+  "dahl-api-key.age".publicKeys = users;
+  "exa-api-key.age".publicKeys = users;
+  "nvidia-api-key.age".publicKeys = users;
+  "caldav-password.age".publicKeys = users;
+  "caldav-username.age".publicKeys = users;
 }
