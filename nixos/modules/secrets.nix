@@ -15,11 +15,6 @@
       file = "${vars.configPath}/secrets/curseforge-api-key.age";
       mode = "0400";
     };
-    dahl-api-key = {
-      file = "${vars.configPath}/secrets/dahl-api-key.age";
-      owner = "nikita";
-      mode = "0400";
-    };
     exa-api-key = {
       file = "${vars.configPath}/secrets/exa-api-key.age";
       owner = "nikita";

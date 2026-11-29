@@ -23,7 +23,7 @@
       left = "exec niri msg action toogle-overview; umbriel msg overview-toggle";
       middle = "none";
     };
-    end = [ "tray" "widget_2" "notifications" "todo" "clock" "session" ];
+    end = [ "tray" "widget_2" "notifications" "clock" "session" ];
     font_family = "Monocraft";
     font_weight = 600;
     icon_color = "primary";
@@ -228,7 +228,6 @@
       "noctalia/timer"
       "nightwatch75/file-search"
       "blockedste899/nix-config-generator"
-      "nightwatch75/todo"
     ];
     source = [
       {
