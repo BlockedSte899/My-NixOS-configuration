@@ -18,6 +18,7 @@
     enable = true;
     package = pkgs-unstable.opencode;
     settings = {
+      agents.compaction.model = "opencode/hy4-flash-free";
       plugin = [
         #"github:vdistortion/opencode-openai-limits"
         "opencode-antigravity-auth@2.1.2"
@@ -36,11 +37,6 @@
             chunkTimeout = 120000;
           };
           models = {
-            "z-ai/glm-5.3" = {
-              name = "GLM 5.3";
-              limit.context = 1000000;
-              limit.output = 944000;
-            };
             "z-ai/glm-5.3-flash" = {
               name = "GLM 5.3 Flash";
               limit.context = 1000000;
@@ -48,6 +44,10 @@
             };
             "stepfun-ai/step-5-preview" = {
               name = "Step 5 Preview";
+              limit.context = 1000000;
+              limit.output = 64000;
+            };
+            "moonshotai/kimi-k3.1-pro" = {
               limit.context = 1000000;
               limit.output = 64000;
             };

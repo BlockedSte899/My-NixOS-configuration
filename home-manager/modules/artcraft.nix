@@ -13,6 +13,7 @@
       effectcraft.enable = true;
       pdfcraft.enable = true;
       filmcraft.enable = true;
+      wordcraft.enable = true;
     };
   };
 }

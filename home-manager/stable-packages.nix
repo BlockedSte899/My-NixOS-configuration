@@ -15,6 +15,7 @@
     tesseract
 
     gimp
+    blockbench
     lmstudio
     #cherry-studio
     (callPackage ./modules/cherry-studio.nix {})
