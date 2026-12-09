@@ -8,5 +8,6 @@
     herdr
     herdr-core
     herdr-desktop
+    antigravity-cli
   ];
 }

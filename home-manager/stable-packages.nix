@@ -2,6 +2,8 @@
 
 {
   home.packages = with pkgs; [
+    smartmontools
+
     ffmpeg
     xarchiver
     fzf

@@ -1,5 +1,11 @@
 { pkgs-unstable, osConfig, ... }:
 
+let
+  antigravity-auth = pkgs-unstable.fetchzip {
+    url = "https://github.com/gulp79/opencode-antigravity-auth/releases/download/v2.1.2-gulp.10/opencode-antigravity-auth-2.1.2.tgz";
+    hash = "sha256-eRpjk8SOo7HW6gmVZzQEjvNeJKMtTqjH7Bv5xbIrtWM=";
+  };
+in
 {
   home.packages = with pkgs-unstable; [ 
     opencode-desktop
@@ -21,7 +27,7 @@
       agents.compaction.model = "opencode/hy4-flash-free";
       plugin = [
         #"github:vdistortion/opencode-openai-limits"
-        "opencode-antigravity-auth@2.1.2"
+        #"@cortexkit/opencode-antigravity-auth"
         #"opencode-openai-limits"
         "@slkiser/opencode-quota"
       ];

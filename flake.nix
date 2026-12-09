@@ -46,8 +46,8 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    mc-server-manager = {
-      url = "github:BlockedSte899/mc-server-manager";
+    brassmc = {
+      url = "github:BlockedSte899/BrassMC";
     };
 
     nix-craftapps = {
@@ -120,7 +120,7 @@
         {
           environment.systemPackages = [ 
             inputs.agenix.packages.${vars.system}.default
-            inputs.mc-server-manager.packages.${vars.system}.default
+            inputs.brassmc.packages.${vars.system}.default
           ];
         }
 

@@ -247,6 +247,7 @@
       rewrite_paths = true;
       target_path = "~/nixos-config/home-manager/modules/noctalia/generated.nix";
     };
+    "gustav0ar/drive-health".system_collector_enabled = true;
     "noctalia/timer".alarm_duration = 15;
     "radimous/prismlauncher-instances".prism_path = "~/.local/share/PrismLauncher";
   };
@@ -258,6 +259,7 @@
       "noctalia/timer"
       "nightwatch75/file-search"
       "blockedste899/nix-config-generator"
+      "gustav0ar/drive-health"
     ];
     source = [
       {

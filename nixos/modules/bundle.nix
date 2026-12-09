@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./smartctl.nix
     ./sddm.nix
     ./bluetooth.nix
     ./networking.nix
