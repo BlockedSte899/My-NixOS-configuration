@@ -1,9 +1,9 @@
 {
   imports = [
     ./noctalia/noctalia.nix
-    ./niri/niri.nix
+    #./niri/niri.nix
     ./umbriel.nix
-    ./Thunar/Thunar.nix
+    ./luciole.nix
     ./zen-browser.nix
     ./fish.nix
     ./mpv.nix
@@ -13,9 +13,8 @@
     ./yazi.nix
     ./kitty.nix
     ./prismlauncher.nix
-    ./xmcl.nix
     ./opencode.nix
-    ./artcraft.nix
+    #./rmpc/rmpc.nix
     #./herdr.nix
   ];
 }

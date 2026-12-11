@@ -21,6 +21,8 @@
       url = "github:noctalia-dev/umbriel/cachix";
     };
 
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+
     stylix = {
       url = "github:danth/stylix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,23 +38,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    xmcl = {
-      url = "github:x45iq/xmcl-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    ytm-player = {
-      url = "github:peternaame-boop/ytm-player";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     brassmc = {
       url = "github:BlockedSte899/BrassMC";
-    };
-
-    nix-craftapps = {
-      url = "github:olafkfreund/nix-craftapps";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -81,7 +68,6 @@
   pkgs-unstable = import nixpkgs-unstable {
     system = vars.system;
     config.allowUnfree = true;
-    overlays = [ inputs.ytm-player.overlays.default ];
     config.permittedInsecurePackages = [
       "pnpm-10.34.0"
     ];

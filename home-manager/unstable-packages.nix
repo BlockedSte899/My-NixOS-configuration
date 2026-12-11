@@ -9,5 +9,14 @@
     herdr-core
     herdr-desktop
     antigravity-cli
+
+    # Artcraft stuff
+    wordcraft
+    gridcraft
+    deckcraft
+    photocraft
+    pdfcraft
+    filmcraft
+    vectorcraft
   ];
 }

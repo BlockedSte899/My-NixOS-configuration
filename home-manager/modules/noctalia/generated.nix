@@ -44,7 +44,6 @@
       password_file = "/run/agenix/caldav";
       provider = "custom";
       type = "caldav";
-      username = "nikitaparshutkin26@gmail.com";
     };
     enabled = true;
   };
@@ -241,8 +240,18 @@
       mini_open_near_click = true;
       mini_placement = "attached";
     };
+    "blockedste899/caldav-tasks" = {
+      agenda_open_near_click = true;
+      agenda_placement = "attached";
+      password_file = "/run/agenix/caldav-password";
+      server_url = "https://ivo.lv.tab.digital/remote.php/dav";
+    };
+    "blockedste899/caldav-tasks.username" = "/run/agenix/caldav-username";
     "blockedste899/nix-config-generator" = {
-      exclude_paths = [ ];
+      exclude_paths = [
+        "plugin_settings.blockedste899/caldav-tasks.username"
+        "calendar.account.*.username"
+      ];
       path_prefix_from = "/home/nikita";
       rewrite_paths = true;
       target_path = "~/nixos-config/home-manager/modules/noctalia/generated.nix";
@@ -259,7 +268,7 @@
       "noctalia/timer"
       "nightwatch75/file-search"
       "blockedste899/nix-config-generator"
-      "gustav0ar/drive-health"
+      "blockedste899/caldav-tasks"
     ];
     source = [
       {
@@ -320,7 +329,7 @@
     mode = "dark";
     source = "community";
     templates = {
-      builtin_ids = [ ];
+      builtin_ids = [ "luciole" ];
       enable_community_templates = false;
     };
     wallpaper_scheme = "m3-content";
@@ -359,7 +368,10 @@
     };
     brightness.show_label = false;
     clock = {
-      actions.right = "panel-toggle noctalia/timer:panel";
+      actions = {
+        left = "panel-toggle blockedste899/caldav-tasks:agenda";
+        right = "panel-toggle noctalia/timer:panel";
+      };
       color = "secondary";
       tooltip_format = "{:%a, %d/%m/%Y %H:%M:%S}";
     };

@@ -52,6 +52,12 @@
           unfocused = "#${config.lib.stylix.colors.base00}";
         };
       }; 
+      window_rule = [
+        {
+          match.app_id = "^dev\\.noctalia\\.luciole$";
+          default_scrolling_extent = 0.6;
+        }
+      ];
       keybinds = {
         # Applications and session
         "Mod+Escape" = "session-quit";
@@ -62,7 +68,7 @@
         "Mod+Q" = { action = "window-close"; repeat = false; };
         "Mod+A" = { action = "spawn kitty"; repeat = false; };
         "Mod+S" = { action = "spawn zen-beta"; repeat = false; };
-        "Mod+E" = { action = "spawn thunar"; repeat = false; };
+        "Mod+E" = { action = "spawn luciole"; repeat = false; };
         
         # Media, volume and brightness
         "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up"; allow_when_locked = true; };

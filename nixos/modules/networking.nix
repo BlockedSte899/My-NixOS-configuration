@@ -7,12 +7,6 @@
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
 
-  # Enable cloudflare warp
-  services.cloudflare-warp = {
-    enable = true;
-    package = pkgs-unstable.cloudflare-warp;
-  };
-
   # ZerotierOne
   services.zerotierone = {
     enable = true;
