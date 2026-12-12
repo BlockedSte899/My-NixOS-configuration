@@ -267,8 +267,8 @@
       "noctalia/bitwarden"
       "noctalia/timer"
       "nightwatch75/file-search"
-      "blockedste899/nix-config-generator"
       "blockedste899/caldav-tasks"
+      "blockedste899/nix-config-generator"
     ];
     source = [
       {
