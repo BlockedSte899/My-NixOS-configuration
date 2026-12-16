@@ -39,6 +39,11 @@
     brassmc = {
       url = "github:BlockedSte899/BrassMC";
     };
+
+    horizon-atlas = {
+      url = "github:nezbut/horizon-atlas";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, ... } @ inputs:
@@ -75,7 +80,6 @@
   {
     nixosConfigurations.${vars.hostname} = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs vars pkgs-unstable; };
-
       modules = [
         {
           nixpkgs.pkgs = pkgs;
@@ -91,23 +95,9 @@
             backupFileExtension = "backup"; # required if opencode changes opencode.json
             extraSpecialArgs = { inherit inputs; inherit vars; inherit pkgs-unstable; };
 
-            users.${vars.username} = ./home-manager/home.nix;
-
-            sharedModules = [
-              # inputs.zen-browser.homeModules.default
-              inputs.stylix.homeModules.stylix
-            ];
+           users.${vars.username} = ./home-manager/home.nix;
           };
         }
-
-        inputs.agenix.nixosModules.default
-        {
-          environment.systemPackages = [ 
-            inputs.agenix.packages.${vars.system}.default
-            inputs.brassmc.packages.${vars.system}.default
-          ];
-        }
-
       ];
     };
   };

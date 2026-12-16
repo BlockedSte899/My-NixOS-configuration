@@ -25,11 +25,22 @@ in
     package = pkgs-unstable.opencode;
     settings = {
       agents.compaction.model = "opencode/hy4-flash-free";
-      plugin = [
+      plugins = [
         #"github:vdistortion/opencode-openai-limits"
-        #"@cortexkit/opencode-antigravity-auth"
+        "opencode-antigravity-auth@2.1.2"
         #"opencode-openai-limits"
         "@slkiser/opencode-quota"
+        {
+          package = "@renjfk/opencode-model-fallback";
+          options = {
+            mappings = {
+              "opencode/hy4-flash-free" = "nvidia/thinkingmachines/inkling-2-small";
+              "opencode/big-pickle" = "nvidia/thinkingmachines/inkling-2-small";
+            };
+            cooldown_seconds = 600;
+            notify_on_fallback = true;
+          };
+        }
       ];
       provider = { 
         nvidia = {
@@ -56,6 +67,10 @@ in
             "moonshotai/kimi-k3.1-pro" = {
               limit.context = 1000000;
               limit.output = 64000;
+            };
+            "thinkingmachines/inkling-2-small" = {
+              limit.context = 1000000;
+              limit.output = 500000;
             };
           };
         };

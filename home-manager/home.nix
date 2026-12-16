@@ -1,7 +1,6 @@
 { config, pkgs, inputs, vars, ... }:
 
 {
-
   home.username = vars.username;
   home.homeDirectory = "/home/${vars.username}";
   home.stateVersion = vars.stateVersion;
@@ -11,5 +10,4 @@
     ./stable-packages.nix
     ./unstable-packages.nix
   ];
-
 }

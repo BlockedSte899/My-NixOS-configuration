@@ -22,6 +22,7 @@
     yazi
     viu
     vim
+    helix
   ];
 }
 

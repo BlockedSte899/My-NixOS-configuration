@@ -41,11 +41,11 @@
     account.nixos = {
       credential_source = "file";
       name = "CalDAV";
-      password_file = "/run/agenix/caldav";
       provider = "custom";
       type = "caldav";
     };
     enabled = true;
+    refresh_minutes = 30;
   };
   control_center = {
     calendar.show_events_card = true;
@@ -57,16 +57,16 @@
         type = "bluetooth";
       }
       {
-        type = "wallpaper";
-      }
-      {
         type = "caffeine";
       }
       {
         type = "power_profile";
       }
       {
-        type = "session";
+        type = "blockedste899/clearvoice:mic-filter";
+      }
+      {
+        type = "blockedste899/clearvoice:output-filter";
       }
     ];
     sidebar = "full";
@@ -237,6 +237,7 @@
   };
   plugin_settings = {
     "aabidk20/yt-music" = {
+      debug_logging = true;
       mini_open_near_click = true;
       mini_placement = "attached";
     };
@@ -247,10 +248,18 @@
       server_url = "https://ivo.lv.tab.digital/remote.php/dav";
     };
     "blockedste899/caldav-tasks.username" = "/run/agenix/caldav-username";
+    "blockedste899/clearvoice" = {
+      block = 100;
+      device = "openvino";
+      microphone = "builtin";
+      speakers_backup = "builtin";
+      threads = 2;
+    };
     "blockedste899/nix-config-generator" = {
       exclude_paths = [
         "plugin_settings.blockedste899/caldav-tasks.username"
         "calendar.account.*.username"
+        "calendar.account.*.password_file"
       ];
       path_prefix_from = "/home/nikita";
       rewrite_paths = true;
@@ -267,8 +276,9 @@
       "noctalia/bitwarden"
       "noctalia/timer"
       "nightwatch75/file-search"
-      "blockedste899/caldav-tasks"
+      "blockedste899/clearvoice"
       "blockedste899/nix-config-generator"
+      "blockedste899/caldav-tasks"
     ];
     source = [
       {

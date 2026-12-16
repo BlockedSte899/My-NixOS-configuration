@@ -1,6 +1,9 @@
-{ vars, config, ... }:
+{ vars, config, inputs, ... }:
 
 {
+  imports = [ inputs.agenix.nixosModules.default ];
+  environment.systemPackages = [ inputs.agenix.packages.${vars.system}.default ];
+
   # Agenix
   age.secrets = {
     github-token = {

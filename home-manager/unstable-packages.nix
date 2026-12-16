@@ -1,14 +1,15 @@
-{ pkgs-unstable, ... }:
+{ pkgs-unstable, inputs, vars, ... }:
 
 {
   home.packages = with pkgs-unstable; [
     firefox
     yt-dlp
-    handy
     herdr
     herdr-core
     herdr-desktop
-    antigravity-cli
+    cherry-studio
+    inputs.brassmc.packages.${vars.system}.default
+    inputs.horizon-atlas.packages.x86_64-linux.horizon-launcher
 
     # Artcraft stuff
     wordcraft

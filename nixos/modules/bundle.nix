@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./gvfs.nix
     ./sddm.nix
     ./bluetooth.nix
     ./networking.nix
