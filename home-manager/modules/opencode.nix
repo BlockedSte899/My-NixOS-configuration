@@ -30,17 +30,17 @@ in
         "opencode-antigravity-auth@2.1.2"
         #"opencode-openai-limits"
         "@slkiser/opencode-quota"
-        {
-          package = "@renjfk/opencode-model-fallback";
-          options = {
-            mappings = {
-              "opencode/hy4-flash-free" = "nvidia/thinkingmachines/inkling-2-small";
-              "opencode/big-pickle" = "nvidia/thinkingmachines/inkling-2-small";
-            };
-            cooldown_seconds = 600;
-            notify_on_fallback = true;
-          };
-        }
+        #{
+        #  package = "@renjfk/opencode-model-fallback";
+        #  options = {
+        #    mappings = {
+        #      "opencode/hy4-flash-free" = "nvidia/thinkingmachines/inkling-2-small";
+        #      "opencode/big-pickle" = "nvidia/thinkingmachines/inkling-2-small";
+        #    };
+        #    cooldown_seconds = 600;
+        #    notify_on_fallback = true;
+        #  };
+        #}
       ];
       provider = { 
         nvidia = {
