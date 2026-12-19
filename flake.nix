@@ -42,8 +42,10 @@
 
     horizon-atlas = {
       url = "github:nezbut/horizon-atlas";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";  
     };
+
+    opencode-llm-router.url = "github:BlockedSte899/opencode-llm-router";
   };
 
   outputs = { nixpkgs, nixpkgs-unstable, ... } @ inputs:

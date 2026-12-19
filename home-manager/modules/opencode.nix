@@ -1,4 +1,4 @@
-{ pkgs-unstable, osConfig, ... }:
+{ pkgs-unstable, osConfig, inputs, ... }:
 
 let
   antigravity-auth = pkgs-unstable.fetchzip {
@@ -7,6 +7,7 @@ let
   };
 in
 {
+  imports = [ inputs.opencode-llm-router.homeManagerModules.default ];
   home.packages = with pkgs-unstable; [ 
     opencode-desktop
     mcp-nixos 
@@ -20,6 +21,16 @@ in
     ydotool
     jq
   ];
+  programs.opencode.adaptiveRouter = {
+    enable = true;
+    decision = "nvidia/perplexity-ai/pplx-decider-v1.3";
+    models = {
+      cheap = [ "nvidia/stepfun-ai/step-5-preview#max" "opencode/deepseek-v4.1-flash-free#high" ];
+      balanced = [ "openai/gpt-6.1-terra#high" ];
+      powerful = [ "openai/gpt-6.3-astra#medium" ];
+    };
+    routers.auto.strategy = "balanced";
+  };
   programs.opencode = {
     enable = true;
     package = pkgs-unstable.opencode;
