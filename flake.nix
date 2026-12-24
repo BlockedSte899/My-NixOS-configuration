@@ -40,11 +40,6 @@
       url = "github:BlockedSte899/BrassMC";
     };
 
-    horizon-atlas = {
-      url = "github:nezbut/horizon-atlas";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";  
-    };
-
     opencode-llm-router.url = "github:BlockedSte899/opencode-llm-router";
   };
 

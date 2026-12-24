@@ -3,7 +3,8 @@
 {
   imports = [
     ./gvfs.nix
-    ./sddm.nix
+    #./sddm.nix
+    ./noctalia-greeter.nix
     ./bluetooth.nix
     ./networking.nix
     ./java.nix

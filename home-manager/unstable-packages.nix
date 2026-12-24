@@ -9,7 +9,7 @@
     herdr-desktop
     cherry-studio
     inputs.brassmc.packages.${vars.system}.default
-    inputs.horizon-atlas.packages.x86_64-linux.horizon-launcher
+    viber
 
     # Artcraft stuff
     wordcraft

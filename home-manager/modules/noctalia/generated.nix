@@ -252,6 +252,7 @@
       block = 100;
       device = "openvino";
       microphone = "builtin";
+      notifications = false;
       speakers_backup = "builtin";
       threads = 2;
     };

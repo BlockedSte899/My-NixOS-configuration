@@ -258,26 +258,6 @@
         "type": "github"
       }
     },
-    "horizon-atlas": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs-unstable"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796748302,
-        "narHash": "sha256-LipAg6bNtrtU4hLALyfeLhfAlmHGqZQPnYRh6lrosAQ=",
-        "owner": "nezbut",
-        "repo": "horizon-atlas",
-        "rev": "ee211134a9f957a684fec5247f9009c28c7ea98e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nezbut",
-        "repo": "horizon-atlas",
-        "type": "github"
-      }
-    },
     "luciole": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -450,11 +430,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1797705215,
-        "narHash": "sha256-UrI+IhIhbYZgTZapxLikQWFA8bj/Qut0sYyXazQbndQ=",
+        "lastModified": 1797746461,
+        "narHash": "sha256-jxziMlsvLv27E8ZeWdwnflWAbPlSdrTtfV2epFpvuYQ=",
         "owner": "BlockedSte899",
         "repo": "opencode-llm-router",
-        "rev": "a8e02ea1433faa4d5b1c4f983e4a3a998d671882",
+        "rev": "2aa7dac517663b22f555dd4f10d9fbc5c5d61d75",
         "type": "github"
       },
       "original": {
@@ -468,7 +448,6 @@
         "agenix": "agenix",
         "brassmc": "brassmc",
         "home-manager": "home-manager",
-        "horizon-atlas": "horizon-atlas",
         "luciole": "luciole",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-unstable": "nixpkgs-unstable",

@@ -23,9 +23,19 @@ in
   ];
   programs.opencode.adaptiveRouter = {
     enable = true;
+    defaults.maxLatencyMs = 600000;
     decision = "nvidia/perplexity-ai/pplx-decider-v1.3";
     models = {
-      cheap = [ "nvidia/stepfun-ai/step-5-preview#max" "opencode/deepseek-v4.1-flash-free#high" ];
+      cheap = [
+        {
+          provider = "nvidia";
+          #model = "stepfun-ai/step-5-preview";
+          model = "thinkingmachines/inkling-2-mini";
+          variant = "max";
+          timeout = 300000;
+        }
+        "opencode/deepseek-v4.1-flash-free#high"
+      ];
       balanced = [ "openai/gpt-6.1-terra#high" ];
       powerful = [ "openai/gpt-6.3-astra#medium" ];
     };
