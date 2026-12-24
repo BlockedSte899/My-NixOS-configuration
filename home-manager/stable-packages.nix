@@ -21,6 +21,7 @@
     localsend
     qbittorrent
     ferdium
+    (pkgs.callPackage ./packages/viber.nix { })
     teams-for-linux
     google-chrome
     kdePackages.okular

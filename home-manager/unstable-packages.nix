@@ -9,7 +9,6 @@
     herdr-desktop
     cherry-studio
     inputs.brassmc.packages.${vars.system}.default
-    viber
 
     # Artcraft stuff
     wordcraft
